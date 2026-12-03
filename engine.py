@@ -2,6 +2,7 @@ from __future__ import annotations
 import re, io, hashlib
 from decimal import Decimal, InvalidOperation
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from typing import Any
 import fitz
 
@@ -162,6 +163,6 @@ def process_invoice(pdf_bytes: bytes, filename: str, vendors: list[dict], purcha
         "checks": checks, "reasons": reasons, "warnings": warnings,
         "vendor_name": fields.get("vendor_name"), "invoice_number": fields.get("invoice_number"),
         "po_number": fields.get("po_number"), "total": str(total) if total is not None else None,
-        "processed_at": datetime.now().isoformat(timespec="seconds")
+        "processed_at": datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %H:%M:%S")
     }
     return summary
