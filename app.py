@@ -3,7 +3,8 @@ import pandas as pd, json, io
 from decimal import Decimal
 from pathlib import Path
 from engine import process_invoice
-from database import history, save_run, clear_demo_history
+from database import history, save_run, clear_demo_history, migrate_database
+migrate_database()
 
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="AP Invoice Intelligence", page_icon="🧾", layout="wide")
