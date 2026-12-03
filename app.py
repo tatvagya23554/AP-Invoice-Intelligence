@@ -3,7 +3,7 @@ import pandas as pd, json, io
 from decimal import Decimal
 from pathlib import Path
 from engine import process_invoice
-from database import history, save_run
+from database import history, save_run, clear_demo_history
 
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="AP Invoice Intelligence", page_icon="🧾", layout="wide")
@@ -122,6 +122,29 @@ with tab_process:
 
 with tab_dashboard:
     st.subheader("Processing overview")
+
+
+    if st.button("Reset demo history"):
+    st.session_state["confirm_demo_reset"] = True
+
+    if st.session_state.get("confirm_demo_reset"):
+        st.warning("This will delete processing records for the pre-prepared demo invoices only.")
+
+        col1, col2 = st.columns(2)
+
+        if col1.button("Confirm reset", type="primary"):
+            demo_filenames = [
+                p.name for p in (ROOT / "sample_invoices").glob("*.pdf")
+            ]
+            clear_demo_history(demo_filenames)
+            st.session_state["confirm_demo_reset"] = False
+            st.rerun()
+
+        if col2.button("Cancel"):
+            st.session_state["confirm_demo_reset"] = False
+            st.rerun()
+
+            
     rows = history()
     if rows:
         df = pd.DataFrame([{k:r.get(k) for k in ["id","processed_at","filename","status","vendor_name","invoice_number","po_number","total"]} for r in rows])

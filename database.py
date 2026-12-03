@@ -9,7 +9,7 @@ def connect():
     con.execute("""CREATE TABLE IF NOT EXISTS runs (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         processed_at TEXT, filename TEXT, status TEXT, vendor_name TEXT,
-        invoice_number TEXT, po_number TEXT, total TEXT, file_hash TEXT UNIQUE,
+        invoice_number TEXT, po_number TEXT, total TEXT, file_hash TEXT,
         result_json TEXT NOT NULL
     )""")
     con.commit()
@@ -17,7 +17,7 @@ def connect():
 
 def save_run(result):
     con = connect()
-    con.execute("""INSERT OR IGNORE INTO runs
+    con.execute("""INSERT INTO runs
     (processed_at,filename,status,vendor_name,invoice_number,po_number,total,file_hash,result_json)
     VALUES (?,?,?,?,?,?,?,?,?)""", (
         result["processed_at"], result["filename"], result["status"], result.get("vendor_name"),
@@ -38,3 +38,19 @@ def clear_history():
     con.execute("DELETE FROM runs")
     con.commit()
     con.close()
+
+def clear_demo_history(demo_filenames):
+    if not demo_filenames:
+        return
+
+    con = connect()
+    placeholders = ",".join("?" for _ in demo_filenames)
+
+    con.execute(
+        f"DELETE FROM runs WHERE filename IN ({placeholders})",
+        tuple(demo_filenames)
+    )
+
+    con.commit()
+    con.close()
+    
