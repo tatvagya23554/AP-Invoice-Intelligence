@@ -78,3 +78,12 @@ def migrate_database():
 
     con.commit()
     con.close()
+
+def clear_uploaded_history(filename):
+    con = connect()
+    con.execute(
+        "DELETE FROM runs WHERE filename = ?",
+        (filename,)
+    )
+    con.commit()
+    con.close()
