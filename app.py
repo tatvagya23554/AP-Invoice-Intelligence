@@ -5,7 +5,7 @@ from pathlib import Path
 from engine import process_invoice
 from database import history, save_run, clear_demo_history, migrate_database, clear_uploaded_history
 migrate_database()
-clear_uploaded_history("02_new_happy_path_invoice.pdf")
+# clear_uploaded_history("different_happy_path_invoice.pdf")
 
 ROOT = Path(__file__).parent
 st.set_page_config(page_title="AP Invoice Intelligence", page_icon="🧾", layout="wide")
