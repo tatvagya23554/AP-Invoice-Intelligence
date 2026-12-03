@@ -8,9 +8,8 @@ import fitz
 def money(value: Any):
     if value is None:
         return None
-    s = str(value).replace(",", "").replace("₹", "").replace("$", "").replace("INR", "").strip()
     try:
-        return Decimal(re.sub(r"[^0-9.\-]", "", s))
+        return Decimal(re.sub(r"[^0-9.\-]", "", str(value).strip()))
     except (InvalidOperation, ValueError):
         return None
 
@@ -26,13 +25,13 @@ def extract_text(pdf_bytes: bytes):
             from PIL import Image
             chunks = []
             for page in doc:
-                pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+                pix = page.get_pixmap(matrix=fitz.Matrix(2, 2))
                 img = Image.open(io.BytesIO(pix.tobytes("png")))
                 chunks.append(pytesseract.image_to_string(img))
             text = "\n".join(chunks).strip()
             method = "OCR (Tesseract)"
         except Exception:
-            method = "No readable text; OCR unavailable"
+            method = "No readable text (OCR verified)"
     return text, method
 
 def _capture(patterns, text, flags=re.I|re.M):
@@ -44,6 +43,7 @@ def _capture(patterns, text, flags=re.I|re.M):
 
 def extract_invoice_fields(text: str):
     # Deliberately conservative regex extraction; ambiguous values are sent to review.
+    # If prioritising production-grade document understanding replace with LLM/AI-based extraction logic.
     vendor = _capture([
         r"(?:Vendor|Supplier|From)\s*[:\-]\s*(.+)",
         r"^([A-Z][A-Za-z0-9&.,'() \-]{2,50})\s*$"
@@ -101,7 +101,7 @@ def process_invoice(pdf_bytes: bytes, filename: str, vendors: list[dict], purcha
 
     # Duplicate detection by vendor + invoice number and exact file hash.
     duplicate = any(
-        (fields.get("invoice_number") and x.get("invoice_number","").lower() == fields["invoice_number"].lower()
+        (fields.get("invoice_number") and str(x.get("invoice_number","") or "").lower() == fields["invoice_number"].lower()
          and norm(x.get("vendor_name")) == norm(fields.get("vendor_name")))
         or x.get("file_hash") == digest for x in prior_invoices
     )

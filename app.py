@@ -23,9 +23,9 @@ vendors = load_csv("vendors.csv")
 pos = load_csv("purchase_orders.csv")
 runs = history()
 st.title("🧾 AP Invoice Intelligence")
-st.caption("Invoice-to-PO processing · deterministic controls · explainable decisions · human review")
+st.caption("Invoice-to-PO Processing · Deterministic Controls · Explainable Decisions · Human-in-the-Loop (HITL)")
 
-tab_process, tab_dashboard, tab_rules = st.tabs(["⚡ Process invoice", "📊 Operations dashboard", "⚙️ Rules & reference data"])
+tab_process, tab_dashboard, tab_rules = st.tabs(["⚡ Process Invoice", "📊 Operations Dashboard", "⚙️ Rules & Reference Data"])
 
 with tab_process:
     left, right = st.columns([1.05, 1])
@@ -33,7 +33,7 @@ with tab_process:
         st.subheader("1. Submit an invoice")
         uploaded = st.file_uploader("Upload invoice PDF", type=["pdf"], help="Text PDFs are supported. Scanned PDFs use optional Tesseract OCR.")
         sample_files = sorted((ROOT/"sample_invoices").glob("*.pdf"))
-        selected_sample = st.selectbox("Or try a prepared test invoice", ["— Select sample —"]+[p.name for p in sample_files])
+        selected_sample = st.selectbox("Or try a pre-prepared test invoice", ["— Select sample —"]+[p.name for p in sample_files])
         tolerance = st.slider("PO amount tolerance (%)", 0.0, 10.0, 2.0, 0.5)
         run_btn = st.button("Run invoice processing", type="primary", disabled=(uploaded is None and selected_sample == "— Select sample —"), use_container_width=True)
         st.info("The system never initiates payment. APPROVED means the invoice passed configured checks and is eligible for AP review/payment workflow.")
@@ -119,7 +119,7 @@ with tab_dashboard:
         st.info("No invoices processed yet. Run a sample invoice to populate the dashboard.")
 
 with tab_rules:
-    st.subheader("Configured controls")
+    st.subheader("Configured Controls")
     st.markdown("""
     | Control | Behaviour |
     |---|---|
