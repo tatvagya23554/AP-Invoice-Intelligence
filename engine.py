@@ -100,11 +100,10 @@ def process_invoice(pdf_bytes: bytes, filename: str, vendors: list[dict], purcha
               f"Vendor status is {vendor['status']}." if vendor["status"].lower() != "active" else "Vendor is active.")
 
     # Duplicate detection by vendor + invoice number and exact file hash.
-    duplicate = any(
-        (fields.get("invoice_number") and str(x.get("invoice_number","") or "").lower() == fields["invoice_number"].lower()
-         and norm(x.get("vendor_name")) == norm(fields.get("vendor_name")))
-        or x.get("file_hash") == digest for x in prior_invoices
-    )
+    invoice_number = str(fields.get("invoice_number") or "").strip().casefold()
+    duplicate = any((invoice_number and str(x.get("invoice_number") or "").strip().casefold() == invoice_number
+                and norm(x.get("vendor_name")) == norm(fields.get("vendor_name")))
+                or x.get("file_hash") == digest for x in prior_invoices)
     check("Duplicate detection", not duplicate, "No duplicate found." if not duplicate else "Duplicate invoice number/vendor combination or identical PDF already processed.")
 
     po = next((p for p in purchase_orders if p["po_number"].lower() == (fields.get("po_number") or "").lower()), None)
