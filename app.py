@@ -77,6 +77,30 @@ with tab_process:
         st.session_state["latest_result"] = result
 
     result = st.session_state.get("latest_result")
+
+    st.markdown("""
+    <style>
+    div[data-testid="stMetric"] {
+        background-color: #1e293b;
+        border: 1px solid #475569;
+        padding: 16px 18px;
+        border-radius: 12px;
+    }
+
+    div[data-testid="stMetric"] label {
+        color: #cbd5e1 !important;
+    }
+
+    div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+        color: #cbd5e1 !important;
+    }
+
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+        color: #ffffff !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
     if result:
         st.divider()
         st.subheader("3. Processing decision")
