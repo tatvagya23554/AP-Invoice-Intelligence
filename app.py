@@ -125,7 +125,7 @@ with tab_dashboard:
 
 
     if st.button("Reset demo history"):
-    st.session_state["confirm_demo_reset"] = True
+        st.session_state["confirm_demo_reset"] = True
 
     if st.session_state.get("confirm_demo_reset"):
         st.warning("This will delete processing records for the pre-prepared demo invoices only.")
@@ -144,7 +144,7 @@ with tab_dashboard:
             st.session_state["confirm_demo_reset"] = False
             st.rerun()
 
-            
+
     rows = history()
     if rows:
         df = pd.DataFrame([{k:r.get(k) for k in ["id","processed_at","filename","status","vendor_name","invoice_number","po_number","total"]} for r in rows])
