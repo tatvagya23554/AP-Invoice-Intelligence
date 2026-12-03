@@ -9,9 +9,31 @@ ROOT = Path(__file__).parent
 st.set_page_config(page_title="AP Invoice Intelligence", page_icon="🧾", layout="wide")
 st.markdown("""
 <style>
-.block-container {padding-top: 1.6rem; max-width: 1450px;}
-[data-testid="stMetric"] {background: #f7f9fc; border: 1px solid #e8edf4; padding: 14px; border-radius: 12px;}
-.small-muted {color:#667085;font-size:0.88rem}
+.block-container {
+    padding-top: 1.6rem;
+    max-width: 1450px;
+}
+
+.small-muted {
+    color: #667085;
+    font-size: 0.88rem;
+}
+
+div[data-testid="stMetric"] {
+    background-color: #1e293b;
+    border: 1px solid #475569;
+    padding: 16px 18px;
+    border-radius: 12px;
+}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+    color: #cbd5e1 !important;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    color: #ffffff !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -76,31 +98,7 @@ with tab_process:
             status_box.update(label=f"Completed — {result['status']}", state="complete", expanded=True)
         st.session_state["latest_result"] = result
 
-    result = st.session_state.get("latest_result")
-
-    st.markdown("""
-    <style>
-    div[data-testid="stMetric"] {
-        background-color: #1e293b;
-        border: 1px solid #475569;
-        padding: 16px 18px;
-        border-radius: 12px;
-    }
-
-    div[data-testid="stMetric"] label {
-        color: #cbd5e1 !important;
-    }
-
-    div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
-        color: #cbd5e1 !important;
-    }
-
-    div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-        color: #ffffff !important;
-    }
-    </style>
-    """, unsafe_allow_html=True)
-    
+    result = st.session_state.get("latest_result")    
     if result:
         st.divider()
         st.subheader("3. Processing decision")
