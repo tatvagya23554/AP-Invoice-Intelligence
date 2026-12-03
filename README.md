@@ -87,16 +87,6 @@ requirements.txt        Python dependencies
 3. Better OCR fallback conditions that may be available in the market, instead of the len(text) < 30, could be used.
 4. To eliminate the need for locally installed Tesseract by end user, we could bundle the deploy with Tesseract dependencies or use Cloud OCR APIs(Google Cloud Vision or AWS Textract).
 
-## Five-minute demo outline
-
-- **0:00–0:30** — Explain the operational problem and the invoice-to-decision goal.
-- **0:30–1:30** — Run the happy-path PDF; show extracted fields, each validation and APPROVED outcome.
-- **1:30–2:15** — Run the blocked-vendor case; explain why the system rejects it.
-- **2:15–3:00** — Run the PO-overrun case; show the amount comparison and explain review/rejection policy.
-- **3:00–3:45** — Run the missing-fields case; show PENDING REVIEW rather than guessing.
-- **3:45–4:30** — Re-run the happy-path file to demonstrate duplicate detection.
-- **4:30–5:00** — Show the dashboard/audit history and explain limitations + production roadmap.
-
 ## Interview talking points
 
 - Financial decisions are deterministic and rule-based; each decision is accompanied by validation results and recorded in SQLite run history for subsequent review.
