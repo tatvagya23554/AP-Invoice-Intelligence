@@ -128,9 +128,14 @@ def process_invoice(pdf_bytes: bytes, filename: str, vendors: list[dict], purcha
 
     if po and total is not None:
         # Include previously approved invoices against this PO to support split invoices.
-        already_used = sum((money(x.get("total")) or Decimal("0")) for x in prior_invoices
-                           if x.get("po_number","").lower() == po["po_number"].lower()
-                           and x.get("status") == "APPROVED")
+        po_number = str(po.get("po_number") or "").strip().casefold()
+        already_used = sum(
+            (money(x.get("total")) or Decimal("0"))
+            for x in prior_invoices
+            if po_number
+            and str(x.get("po_number") or "").strip().casefold() == po_number
+            and x.get("status") == "APPROVED"
+        )
         remaining = money(po["amount"]) - already_used
         variance = abs(total - remaining) / max(remaining, Decimal("1")) * Decimal("100")
         within = total <= remaining * (Decimal("1") + tolerance_pct / Decimal("100"))
