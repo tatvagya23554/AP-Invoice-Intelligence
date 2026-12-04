@@ -62,7 +62,7 @@ requirements.txt        Python dependencies
 
 ## Design choices and assumptions
 
-- **Deterministic controls, not an LLM deciding financial outcomes.** All financial/vendor/PO decisions are rule-based and explainable under a conservative extraction.
+- **Deterministic controls, not an LLM deciding financial outcomes.** All financial/vendor/PO decisions are rule-based and explainable under a conservative (regex-based + optional Tesseract) extraction.
 - **Exact vendor matching:** No fuzzy identity match is silently accepted; uncertain vendor identity is routed for review.
 - **PO tolerance:** The UI exposes a configurable tolerance (default 2%). A tolerance is a business policy, not a universal accounting rule.
 - **Split invoices:** Previously approved invoices reduce the PO's remaining balance. Pending/rejected invoices do not consume it.

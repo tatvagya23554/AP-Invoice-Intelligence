@@ -54,11 +54,16 @@ def clear_demo_history(demo_filenames):
     con.commit()
     con.close()
 
-def clear_uploaded_history(filename):
+def clear_uploaded_history():
     con = connect()
-    con.execute(
-        "DELETE FROM runs WHERE filename = ?",
-        (filename,)
-    )
+    con.execute("""
+        DELETE FROM runs
+        WHERE filename NOT IN (
+            '01_happy_path.pdf',
+            '02_blocked_vendor.pdf',
+            '03_amount_mismatch.pdf',
+            '04_missing_fields.pdf'
+        )
+    """)
     con.commit()
     con.close()
