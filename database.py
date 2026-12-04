@@ -54,8 +54,35 @@ def clear_demo_history(demo_filenames):
     con.commit()
     con.close()
 
+# def migrate_database():
+#     con = sqlite3.connect(DB_PATH)
+
+#     con.execute("""
+#         CREATE TABLE runs_new (
+#             id INTEGER PRIMARY KEY AUTOINCREMENT,
+#             processed_at TEXT,
+#             filename TEXT,
+#             status TEXT,
+#             vendor_name TEXT,
+#             invoice_number TEXT,
+#             po_number TEXT,
+#             total TEXT,
+#             file_hash TEXT,
+#             result_json TEXT NOT NULL
+#         )
+#     """)
+
+#     con.execute("INSERT INTO runs_new SELECT * FROM runs")
+#     con.execute("DROP TABLE runs")
+#     con.execute("ALTER TABLE runs_new RENAME TO runs")
+
+#     con.commit()
+#     con.close()
+
 def migrate_database():
-    con = sqlite3.connect(DB_PATH)
+    con = connect()  # Ensures the runs table exists first.
+
+    con.execute("DROP TABLE IF EXISTS runs_new")
 
     con.execute("""
         CREATE TABLE runs_new (
