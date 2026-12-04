@@ -4,7 +4,6 @@ from decimal import Decimal
 from pathlib import Path
 from engine import process_invoice
 from database import history, save_run, clear_demo_history, migrate_database, clear_uploaded_history
-migrate_database()
 # clear_uploaded_history("different_happy_path_invoice.pdf")
 
 ROOT = Path(__file__).parent
